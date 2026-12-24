@@ -39,6 +39,8 @@ Si vous utilisez une autre plate-forme qu'Home-Assistant et vous intégrez ces d
 
 Le capteur de ligne de commande "SOPFEU Feux Geojson" extrait et converti le fichier json des feux actifs en format geojson et le place dans le dossier `www/` afin de le rendre accessible via http(s) avec Home-Assistant. Vous aurez possiblement à ajuster la dernière section de la commande (la destination du fichier) si vous utilisez autre chose que le conteneur officiel d'Home-Assistant.
 
+Seul le fichier `sopfeu.geojson` est placé dans `www/`. Le fichier intermédiaire `sopfeu-fire.json` est écrit dans `/tmp` afin de ne pas être exposé inutilement sous `/local/`.
+
 Une fois le fichier présent vous pouvez configurer l'intégration [GeoJson](https://www.home-assistant.io/integrations/geo_json_events/) et utiliser l’URL `http{s}://{votre HA}:{port au besoin}/local/sopfeu.geojson` afin que l'intégration génère automatiquement des entités pour les feux dans le radius configuré.
 
 ![Configuration](images/geojson/geojson1.png)
